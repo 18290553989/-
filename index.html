@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Heart Particles</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="phone-stage" aria-label="爱心粒子动效">
+      <canvas id="particle-canvas" aria-hidden="true"></canvas>
+
+      <section class="heart-scene" aria-label="发光爱心">
+        <div class="halo halo-back" aria-hidden="true"></div>
+        <div class="heart-wrap" aria-hidden="true">
+          <div class="heart-shadow"></div>
+          <div class="heart">
+            <svg class="heart-svg" viewBox="0 0 100 92" role="img" aria-label="发光爱心">
+              <defs>
+                <radialGradient id="heart-fill" cx="34%" cy="24%" r="78%">
+                  <stop offset="0%" stop-color="#fff6fa" />
+                  <stop offset="18%" stop-color="#ff95bb" />
+                  <stop offset="54%" stop-color="#ff2f75" />
+                  <stop offset="100%" stop-color="#b70443" />
+                </radialGradient>
+                <filter id="heart-glow" x="-45%" y="-45%" width="190%" height="190%">
+                  <feGaussianBlur stdDeviation="5" result="blur" />
+                  <feColorMatrix
+                    in="blur"
+                    type="matrix"
+                    values="1 0 0 0 1  0 0.18 0 0 0.18  0 0 0.35 0 0.45  0 0 0 0.95 0"
+                    result="glow"
+                  />
+                  <feMerge>
+                    <feMergeNode in="glow" />
+                    <feMergeNode in="SourceGraphic" />
+                  </feMerge>
+                </filter>
+              </defs>
+              <path
+                class="heart-path"
+                d="M50 84C23 62 7 47 7 28C7 13 18 4 31 4C40 4 47 9 50 17C53 9 60 4 69 4C82 4 93 13 93 28C93 47 77 62 50 84Z"
+              />
+              <path class="heart-highlight" d="M24 23C28 14 39 12 45 21" />
+              <path class="heart-spark" d="M31 15L34 21L41 23L34 26L31 33L28 26L21 23L28 21Z" />
+            </svg>
+          </div>
+          <div class="heart-rings">
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+        </div>
+        <div class="particle-floor" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span>
+        </div>
+      </section>
+
+      <button type="button" class="control-btn" id="toggle" aria-label="暂停">
+        <span class="pause-icon" aria-hidden="true"></span>
+      </button>
+    </main>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
